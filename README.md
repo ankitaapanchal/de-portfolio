@@ -33,7 +33,6 @@ pip install -r requirements.txt
 cp .env.example .env
 python pipeline.py
 ```
-
 ### Technologies
 Python, Requests, pandas, PyArrow, python-dotenv, Git, and GitHub.
 
@@ -89,4 +88,44 @@ python explore.py
 ```
 The script uses DuckDB to read all Parquet files from the `data/raw/` directory.
 
+
+**## Day 4 – Data Modeling with DuckDB**
+
+**## Project Overview**
+In Day 4, I used **DuckDB and SQL** to organize the raw cryptocurrency data collected by my Python data pipeline into structured tables. I learned the **Medallion Architecture** and created a staging table, a dimension table (`dim_coin`), and a fact table (`fct_prices`). I joined fact and dimension tables, defining table grain, checking for duplicate records, and calculating average cryptocurrency prices per day.
+
+**## Project Structure**
+
+```text
+de-portfolio/
+│
+├── data/
+│   ├── raw/
+│   │   ├── crypto_<timestamp>.parquet
+│   │   └── ...
+│   │
+│   └── warehouse/
+│       └── finance.duckdb
+│
+├── model.py
+├── pipeline.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+The raw cryptocurrency snapshots are stored as separate Parquet files. DuckDB reads these files and creates structured tables in `finance.duckdb`.
+
+**## Setup and Execution**
+
+**### 1. Activate the virtual environment**
+
+```bash
+source .venv/bin/activate
+```
+
+**## SQL Exercises**
+- **JOIN:** Combined `fct_prices` and `dim_coin` to retrieve cryptocurrency details and prices.
+- **Grain Test:** Checked for duplicate records using `GROUP BY` and `HAVING`.
+- **Daily Analytics:** Calculated average cryptocurrency prices per day using `DATE_TRUNC()` and `AVG()`.
 
